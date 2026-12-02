@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 330" width="980" height="330">
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <style>
+      .bg { fill: #FAFAFA; stroke: #E2E8F0; stroke-width: 1.5; rx: 12; }
+      .title { font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif; font-size: 15px; font-weight: 600; fill: #0F172A; }
+      .label { font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif; font-size: 13px; font-weight: 600; fill: #1E293B; }
+      .tiny { font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif; font-size: 11.5px; fill: #475569; }
+      .mono { font-family: Menlo, Consolas, monospace; font-size: 12.5px; font-weight: 600; fill: #0F172A; }
+      .tok { fill: #FFFFFF; stroke: #64748B; stroke-width: 1.6; rx: 8; }
+      .tok-hi { fill: #EFF6FF; stroke: #2563EB; stroke-width: 1.8; rx: 8; }
+      .l1 { fill: #EFF6FF; stroke: #2563EB; stroke-width: 1.6; rx: 8; }
+      .l2 { fill: #F0FDFA; stroke: #0D9488; stroke-width: 1.8; rx: 8; }
+      .out { fill: #ECFDF5; stroke: #059669; stroke-width: 1.8; rx: 8; }
+    </style>
+  </defs>
+
+  <rect x="6" y="6" width="968" height="318" class="bg"/>
+  <text x="28" y="34" class="title">Induction Heads：两层注意力头通过 K-Composition 完成模式续写 [A][B] ... [A] → [B]</text>
+
+  <!-- Row 1: Input Tokens -->
+  <text x="28" y="88" class="tiny">输入序列</text>
+  <rect x="108" y="64" width="114" height="40" class="tok"/>
+  <text x="165" y="89" text-anchor="middle" class="mono">pos 1: [A]</text>
+
+  <rect x="266" y="64" width="114" height="40" class="tok"/>
+  <text x="323" y="89" text-anchor="middle" class="mono">pos 2: [B]</text>
+
+  <text x="456" y="89" text-anchor="middle" class="mono" fill="#94A3B8">· · ·</text>
+
+  <rect x="536" y="64" width="150" height="40" class="tok-hi"/>
+  <text x="611" y="89" text-anchor="middle" class="mono">pos t: [A] (当前)</text>
+
+  <!-- Layer 1: Previous Token Head -->
+  <text x="28" y="172" class="tiny" fill="#1D4ED8">Layer 1</text>
+  <path d="M 165 104 L 165 166 L 240 166" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-b)"/>
+  <line x1="323" y1="104" x2="323" y2="134" stroke="#64748B" stroke-width="1.6" marker-end="url(#arr-s)"/>
+
+  <rect x="246" y="138" width="246" height="58" class="l1"/>
+  <text x="369" y="162" text-anchor="middle" class="label" fill="#1D4ED8">Previous Token Head</text>
+  <text x="369" y="182" text-anchor="middle" class="tiny">向 pos 2 残差流写入“前驱 = [A]”</text>
+
+  <!-- Layer 2: Induction Head -->
+  <text x="28" y="264" class="tiny" fill="#0F766E">Layer 2</text>
+
+  <!-- K-Composition arrow from Layer 1 to Layer 2 -->
+  <path d="M 369 196 L 369 262 L 484 262" fill="none" stroke="#0D9488" stroke-width="2.2" marker-end="url(#arr-t)"/>
+  <text x="357" y="256" text-anchor="end" class="tiny" fill="#0F766E">K-Composition</text>
+  <text x="357" y="273" text-anchor="end" class="tiny" fill="#475569">提供 Key(前驱=[A]) 与 Value([B])</text>
+
+  <!-- Query arrow from pos t -->
+  <line x1="611" y1="104" x2="611" y2="226" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-b)"/>
+  <text x="623" y="162" class="tiny" fill="#1D4ED8">Query：寻找前驱为 [A] 的位置</text>
+
+  <rect x="490" y="230" width="248" height="64" class="l2"/>
+  <text x="614" y="256" text-anchor="middle" class="label" fill="#0F766E">Induction Head</text>
+  <text x="614" y="276" text-anchor="middle" class="tiny">QK 命中 pos 2 → OV 复制 [B] 写入末位</text>
+
+  <!-- Final prediction -->
+  <line x1="738" y1="262" x2="800" y2="262" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-t)"/>
+  <rect x="806" y="234" width="142" height="56" class="out"/>
+  <text x="877" y="258" text-anchor="middle" class="label" fill="#047857">预测下一 token</text>
+  <text x="877" y="278" text-anchor="middle" class="mono" fill="#047857">[B]</text>
+</svg>
