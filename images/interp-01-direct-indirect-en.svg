@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 396" width="980" height="396">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <style>
+      .bg { fill: #FAFAFA; stroke: #E2E8F0; stroke-width: 1.5; rx: 12; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; font-size: 15px; font-weight: 600; fill: #0F172A; }
+      .label { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; font-size: 13px; font-weight: 600; fill: #1E293B; }
+      .tiny { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; font-size: 11.5px; fill: #475569; }
+      .mono { font-family: Menlo, Consolas, monospace; font-size: 11.5px; fill: #1E293B; }
+      .src { fill: #FFFFFF; stroke: #334155; stroke-width: 1.8; rx: 8; }
+      .direct { fill: #EFF6FF; stroke: #2563EB; stroke-width: 1.8; rx: 8; }
+      .chan { fill: #FFFBEB; stroke: #D97706; stroke-width: 1.5; rx: 8; }
+      .out { fill: #F8FAFC; stroke: #334155; stroke-width: 1.8; rx: 8; }
+    </style>
+  </defs>
+
+  <rect x="6" y="6" width="968" height="384" class="bg"/>
+  <text x="28" y="34" class="title">Path Decomposition of a Shallow Output h_l: Direct vs. Indirect Effects</text>
+
+  <!-- Source Node -->
+  <rect x="26" y="158" width="174" height="84" class="src"/>
+  <text x="113" y="188" text-anchor="middle" class="label">Shallow Component</text>
+  <text x="113" y="209" text-anchor="middle" class="mono">h_l (written to stream)</text>
+  <text x="113" y="228" text-anchor="middle" class="tiny">Attention Head or MLP</text>
+
+  <!-- Direct Path (Top) -->
+  <path d="M 200 178 L 236 178 L 236 82 L 306 82" fill="none" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <text x="268" y="72" text-anchor="middle" class="tiny" fill="#2563EB">Residual bypass</text>
+
+  <rect x="312" y="54" width="424" height="56" class="direct"/>
+  <text x="524" y="78" text-anchor="middle" class="label" fill="#1D4ED8">Direct Effect</text>
+  <text x="524" y="98" text-anchor="middle" class="mono">Linear projection directly to logits: (1/s) h̃_l · W_U</text>
+
+  <!-- Indirect Paths Group Box -->
+  <rect x="296" y="130" width="456" height="236" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.3" stroke-dasharray="5,4" rx="10"/>
+  <text x="314" y="152" class="label" fill="#B45309">Indirect Effect (mediated by downstream layers)</text>
+
+  <!-- 4 Channels -->
+  <rect x="312" y="166" width="424" height="40" class="chan"/>
+  <text x="326" y="191" class="label" fill="#92400E">1. Q-Composition</text>
+  <text x="468" y="191" class="tiny">Modifies downstream Query via W_Q</text>
+
+  <rect x="312" y="214" width="424" height="40" class="chan"/>
+  <text x="326" y="239" class="label" fill="#92400E">2. K-Composition</text>
+  <text x="468" y="239" class="tiny">Rewrites source Key matching via W_K</text>
+
+  <rect x="312" y="262" width="424" height="40" class="chan"/>
+  <text x="326" y="287" class="label" fill="#92400E">3. V-Composition</text>
+  <text x="468" y="287" class="tiny">Alters copied Value content via W_V</text>
+
+  <rect x="312" y="310" width="424" height="40" class="chan"/>
+  <text x="326" y="335" class="label" fill="#92400E">4. MLP Gating</text>
+  <text x="468" y="335" class="tiny">Shifts inner products across neuron thresholds</text>
+
+  <!-- Arrows from Source to 4 Channels -->
+  <path d="M 200 218 L 256 218 L 256 186 L 306 186" fill="none" stroke="#D97706" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+  <path d="M 256 218 L 256 234 L 306 234" fill="none" stroke="#D97706" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+  <path d="M 256 218 L 256 282 L 306 282" fill="none" stroke="#D97706" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+  <path d="M 256 218 L 256 330 L 306 330" fill="none" stroke="#D97706" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+
+  <!-- Merge to Final Output -->
+  <path d="M 736 82 L 788 82 L 788 180 L 814 180" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <path d="M 752 252 L 788 252 L 788 214 L 814 214" fill="none" stroke="#D97706" stroke-width="2" marker-end="url(#arr-amber)"/>
+
+  <!-- Output Box -->
+  <rect x="820" y="158" width="134" height="84" class="out"/>
+  <text x="887" y="188" text-anchor="middle" class="label">Final Output</text>
+  <text x="887" y="209" text-anchor="middle" class="mono">Total Effect</text>
+  <text x="887" y="228" text-anchor="middle" class="tiny">next-token logits</text>
+</svg>
